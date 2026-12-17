@@ -21,7 +21,17 @@ It is built with plain HTML, CSS and JavaScript — **no frameworks, no build st
 - **Scroll-spy navigation** — the menu highlights the section currently in view.
 - **Reveal-on-scroll** — sections fade in subtly as they enter the viewport. It is a progressive enhancement: without JavaScript, or with "reduce motion" enabled, all content is simply visible.
 - **Loading and error states** — skeleton cards while data loads, a friendly retry panel if the API fails, and session caching so reloads do not hit the rate limit.
-- **Accessible by design** — skip link, semantic landmarks, live regions for dynamic content, visible focus styles, 44px minimum touch targets, and full `prefers-reduced-motion` support.
+- **Accessible by design** — skip link, semantic landmarks, live regions for dynamic content, visible focus styles, 44px minimum touch targets, and full `prefers-reduced-motion` support. The skip link moves keyboard focus straight into the main content without appending `#main-content` to the URL.
+- **Permanent monochrome avatar** — the profile image is always rendered in grayscale, in light and dark mode and on hover, so the page never reintroduces color.
+
+## Where the GitHub link lives
+
+The GitHub profile is linked exactly **once**, in the Contact section (`GitHub profile — @ajgiou`, opens in a new tab). Everywhere else points to on-page destinations:
+
+- The hero offers "View projects" (solid primary) and "Contact" (outline secondary), both in-page anchors.
+- The About section shows location data when the API provides it; the profile fact was removed.
+- The footer navigation is reduced to "Top".
+- Without JavaScript, the Projects section explains that repository data needs JavaScript and points to the Contact section's link.
 
 ## How the projects list works
 
@@ -34,14 +44,15 @@ That means:
 - Add a new public project on GitHub and it appears on the page by itself.
 - Nothing here needs editing when a project changes.
 
+## Design system quick reference
+
+Defined as CSS custom properties at the top of `css/style.css`:
+
+- **Color** — one neutral hue used at different tones: `#ffffff` / `#f5f5f5` backgrounds, `#555` / `#8a8a8a` secondary text, `#000000` text and strong borders, solid black fills for interactive elements. In dark mode the same tones invert.
+- **Type** — a single sans-serif stack (Segoe UI first). Hierarchy comes from size, weight and letter-spacing only — no decorative fonts.
+- **Shape** — square corners everywhere, 1–2px rules, flat solid fills. No gradients, no shadows.
+- **Rhythm** — `--section-pad` (fluid), `--gutter` (fluid), `--content-width`, `--header-height`. Change these tokens and the whole page follows.
+
 ## Privacy
 
 No passwords, no accounts, no databases, no tracking, no third-party scripts. The page only reads public information that GitHub already shows everyone.
-
-## What changed in this revision
-
-- Removed the Bootstrap and Normalize.css CDN dependencies (~200 KB); the stylesheet now includes a small purpose-built reset, so the "vanilla HTML, CSS & JavaScript" claim is literally true and the page renders fully offline.
-- Fixed the `hidden` attribute bug where empty stat tiles could stay visible when profile data was unavailable.
-- Replaced stepped breakpoint typography with fluid `clamp()` scales and a shared spacing token.
-- Added the language filter for projects, session caching of GitHub responses, theme syncing with the OS, reveal-on-scroll, keyboard focus states on project cards, and a theme-aware favicon.
-- Reorganized `style.css` into a documented, token-driven design system aligned with the Metro Monochrome guide.

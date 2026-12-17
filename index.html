@@ -8,13 +8,13 @@
   <meta name="author" content="ajgiou">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://github.com/ajgiou">
+  <link rel="canonical" href="https://ajgiou.github.io/Portfolio/">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ajgiou">
   <meta property="og:title" content="ajgiou — Developer &amp; Open-Source Portfolio">
   <meta property="og:description" content="Browse public repositories, skills and technologies, and get in touch via GitHub.">
-  <meta property="og:url" content="https://github.com/ajgiou">
+  <meta property="og:url" content="https://ajgiou.github.io/Portfolio/">
   <meta property="og:image" content="https://avatars.githubusercontent.com/ajgiou">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ajgiou — Developer &amp; Open-Source Portfolio">
@@ -70,22 +70,18 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero" id="hero" data-reveal aria-labelledby="hero-title">
       <div class="container">
         <div class="hero__inner">
           <div class="hero__content">
-            <p class="hero__eyebrow"><span class="hero__mark" aria-hidden="true"></span>GitHub · @ajgiou</p>
+            <p class="hero__eyebrow"><span class="hero__mark" aria-hidden="true"></span>Open source · @ajgiou</p>
             <h1 class="hero__title" id="hero-title">ajgiou</h1>
             <div class="hero__rule" aria-hidden="true"></div>
             <p class="hero__tagline" id="hero-tagline">Developer &amp; open-source contributor building clean, reliable software.</p>
             <div class="hero__actions">
-              <a class="button button--solid" href="https://github.com/ajgiou" target="_blank" rel="noopener noreferrer">
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                <span>GitHub profile</span>
-                <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-              <a class="button button--outline" href="#projects">View projects</a>
+              <a class="button button--solid" href="#projects">View projects</a>
+              <a class="button button--outline" href="#contact">Contact</a>
             </div>
           </div>
           <div class="hero__stats" id="hero-stats" hidden>
@@ -105,7 +101,6 @@
     <section class="section" id="about" data-reveal aria-labelledby="about-title">
       <div class="container">
         <header class="section__head">
-          <span class="section__index" aria-hidden="true">01</span>
           <h2 class="section__title" id="about-title">About</h2>
         </header>
         <div class="about">
@@ -115,11 +110,7 @@
           <div class="about__body">
             <p class="about__lead" id="about-bio">I'm ajgiou — I design and build software with a focus on clarity, simplicity and long-term maintainability.</p>
             <p class="about__text">This portfolio is a living snapshot of my public work on GitHub: experiments, tools and projects maintained in the open. The repository list below is fetched directly from the GitHub API, so what you see is always current.</p>
-            <dl class="about__facts">
-              <div class="about__fact">
-                <dt>Profile</dt>
-                <dd><a href="https://github.com/ajgiou" target="_blank" rel="noopener noreferrer">github.com/ajgiou</a></dd>
-              </div>
+            <dl class="about__facts" id="about-facts" hidden>
               <div class="about__fact" id="fact-location" hidden>
                 <dt>Location</dt>
                 <dd id="fact-location-value"></dd>
@@ -133,7 +124,6 @@
     <section class="section section--alt" id="projects" data-reveal aria-labelledby="projects-title">
       <div class="container">
         <header class="section__head">
-          <span class="section__index" aria-hidden="true">02</span>
           <h2 class="section__title" id="projects-title">Projects</h2>
         </header>
         <div class="repo-filter" id="repo-filter" hidden>
@@ -142,7 +132,7 @@
         </div>
         <p class="repo-status" id="repo-status" role="status" aria-live="polite">Loading repositories…</p>
         <noscript>
-          <p class="repo-status">Repository data requires JavaScript. You can browse all public work directly at <a href="https://github.com/ajgiou" target="_blank" rel="noopener noreferrer">github.com/ajgiou</a>.</p>
+          <p class="repo-status">Repository data requires JavaScript. Enable JavaScript to see live projects, or use the GitHub link in the Contact section below.</p>
         </noscript>
         <div class="repo-grid" id="repo-grid" aria-busy="true">
           <div class="repo-card repo-card--skeleton" aria-hidden="true">
@@ -170,7 +160,6 @@
     <section class="section" id="skills" data-reveal aria-labelledby="skills-title">
       <div class="container">
         <header class="section__head">
-          <span class="section__index" aria-hidden="true">03</span>
           <h2 class="section__title" id="skills-title">Skills &amp; Technologies</h2>
         </header>
         <ul class="tag-list" id="skill-list" aria-label="Technologies and tools">
@@ -192,12 +181,11 @@
     <section class="section section--alt" id="contact" data-reveal aria-labelledby="contact-title">
       <div class="container">
         <header class="section__head">
-          <span class="section__index" aria-hidden="true">04</span>
           <h2 class="section__title" id="contact-title">Contact</h2>
         </header>
         <p class="contact__text">The fastest way to reach me is GitHub — open an issue, start a discussion, or follow along with new work as it ships.</p>
         <a class="contact__link" href="https://github.com/ajgiou" target="_blank" rel="noopener noreferrer">
-          github.com/ajgiou
+          GitHub profile — @ajgiou
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
@@ -209,13 +197,6 @@
       <p class="site-footer__copy">© <span id="footer-year">2025</span> ajgiou. Built with vanilla HTML, CSS &amp; JavaScript.</p>
       <ul class="site-footer__links" aria-label="Footer navigation">
         <li><a href="#hero">Top</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li>
-          <a href="https://github.com/ajgiou" target="_blank" rel="noopener noreferrer">
-            GitHub
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </li>
       </ul>
     </div>
   </footer>

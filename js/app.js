@@ -136,6 +136,25 @@
     }
   }
 
+  /* Skip link: move focus to the main landmark without leaving
+     #main-content in the URL. Regular section links are untouched. */
+  function initSkipLink() {
+    const main = $("#main-content");
+    const link = $(".skip-link");
+    if (!main || !link) return;
+
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (error) {
+        /* replaceState is unavailable on some origins; the hash is harmless */
+      }
+    });
+  }
+
   /* Navigation */
 
   function initNavigation() {
@@ -247,7 +266,7 @@
       `<span>${escapeHtml(message)}</span>` +
       '<div class="repo-status__actions">' +
       '<button type="button" class="button button--outline" id="repo-retry">Retry</button>' +
-      `<a class="button button--outline" href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener noreferrer">View on GitHub</a>` +
+      '<a class="button button--outline" href="#contact">Get in touch</a>' +
       "</div>";
     $("#repo-retry")?.addEventListener("click", loadRepos);
   }
@@ -315,6 +334,11 @@
       const show = language === "all" || card.dataset.language === language;
       card.hidden = !show;
       if (show) visible += 1;
+    });
+
+    // Keep the pressed tile in sync with the active filter (ARIA + visuals).
+    els.filterGroup?.querySelectorAll(".filter-btn").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === language));
     });
 
     els.repoStatus.classList.remove("repo-status--error");
@@ -398,6 +422,7 @@
       if (profile.location && els.factLocation && els.factLocationValue) {
         els.factLocationValue.textContent = profile.location;
         els.factLocation.removeAttribute("hidden");
+        $("#about-facts")?.removeAttribute("hidden");
       }
     } catch (error) {
       // Profile data is optional; static placeholders remain on failure.
@@ -408,6 +433,7 @@
   function init() {
     initTheme();
     initNavigation();
+    initSkipLink();
     initReveal();
     if (els.footerYear) els.footerYear.textContent = String(new Date().getFullYear());
     loadProfile();
