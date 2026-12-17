@@ -77,6 +77,11 @@ main {
   flex: 1 0 auto;
 }
 
+/* Skip-link target: suppress the landmark outline after programmatic focus */
+main:focus {
+  outline: none;
+}
+
 img,
 svg,
 video {
@@ -513,14 +518,6 @@ b {
   margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
 }
 
-.section__index {
-  font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3.25rem);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--color-faint);
-  font-variant-numeric: tabular-nums;
-}
-
 .section__title {
   font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
   font-weight: 800;
@@ -558,12 +555,7 @@ b {
   aspect-ratio: 1;
   object-fit: cover;
   border: 2px solid var(--color-border);
-  filter: grayscale(100%);
-  transition: filter var(--transition-fast);
-}
-
-.about__avatar:hover {
-  filter: none;
+  filter: grayscale(100%); /* permanent — the avatar stays monochrome */
 }
 
 .about__lead {
@@ -949,11 +941,6 @@ b {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-}
-
-.site-footer__links svg {
-  width: 12px;
-  height: 12px;
 }
 
 /* Motion & reveal */
